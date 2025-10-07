@@ -1,0 +1,17 @@
+namespace sistemaGerenciamentoCaixasPostais.models;
+
+public class Responsavel
+{
+    public Responsavel(){}
+    public Responsavel(int id, string nome, string telefone, string email)
+    {
+        Id = id;
+        Nome = nome;
+        Telefone = telefone;
+        Email = email;
+    }
+    public int Id { get; set; }
+    public string Nome { get; set; }
+    public string Telefone { get; set; }
+    public string Email { get; set; }
+}
