@@ -2,6 +2,7 @@ namespace sistemaGerenciamentoCaixasPostais.models;
 
 public class CaixaPostal
 {
+    public CaixaPostal(){}
     public CaixaPostal(int id, int idStatus, string identificador)
     {
         Id = id;

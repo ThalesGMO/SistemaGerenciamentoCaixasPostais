@@ -9,9 +9,8 @@ public class ClienteRepository
     {
         var dbconnection = Dbconnection.Getconnection();
         var comando = dbconnection.CreateCommand();
-        comando.CommandText = @"INSERT INTO Clientes (Id, Nome, RazaoSocial, Cpf_Cnpj, Telefone, Email)
-                                    VALUES (@Id ,@Nome, @RazaoSocial, @Cpf_Cnpj, @Telefone, @Email)";
-        comando.Parameters.AddWithValue("@Id", cliente.Id);
+        comando.CommandText = @"INSERT INTO Clientes (Nome, RazaoSocial, Cpf_Cnpj, Telefone, Email)
+                                    VALUES (@Nome, @RazaoSocial, @Cpf_Cnpj, @Telefone, @Email)";
         comando.Parameters.AddWithValue("@Nome", cliente.Nome);
         comando.Parameters.AddWithValue("@RazaoSocial", cliente.RazaoSocial);
         comando.Parameters.AddWithValue("@Cpf_Cnpj", cliente.CpfCnpj);
@@ -102,8 +101,8 @@ public class ClienteRepository
                                     Telefone,
                                     Email
                                         FROM Pagamentos
-                                        WHERE Nome = @Nome;
-                                ";
+                                        WHERE Nome LIKE '%'+ @Nome + '%'";
+                                
         using (SqlDataReader reader = comando.ExecuteReader())
         {
             while (reader.Read())

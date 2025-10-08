@@ -83,7 +83,7 @@ public class PagamentoRepository
                     IdFormaPagamento = reader.GetInt32(reader.GetOrdinal("IdFormaPagamento")),
                     Valor = reader.GetDecimal(reader.GetOrdinal("Valor")),
                     DataLancamento = reader.GetDateTime(reader.GetOrdinal("DataLancamento")),
-                    DataVencimento = reader.GetDateTime(reader.GetOrdinal("DataVencimento"))
+                    DataVencimento = reader.GetDateTime(reader.GetOrdinal("DataVencimento")),
                 };
                 pagamentos.Add(pagamento);
             }
