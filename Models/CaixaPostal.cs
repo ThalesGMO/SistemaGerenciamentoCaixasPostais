@@ -1,4 +1,4 @@
-namespace sistemaGerenciamentoCaixasPostais.models;
+namespace sistemaGerenciamentoCaixasPostais.Models;
 
 public class CaixaPostal
 {

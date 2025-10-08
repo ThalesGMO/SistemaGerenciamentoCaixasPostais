@@ -1,8 +1,8 @@
 using System.Xml.Serialization;
 using Microsoft.Data.SqlClient;
-using sistemaGerenciamentoCaixasPostais.models;
+using sistemaGerenciamentoCaixasPostais.Models;
 
-namespace sistemaGerenciamentoCaixasPostais.repository;
+namespace sistemaGerenciamentoCaixasPostais.Repository;
 
 public class AluguelRepository
 {

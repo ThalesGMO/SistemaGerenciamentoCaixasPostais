@@ -1,7 +1,7 @@
 using Microsoft.Data.SqlClient;
-using sistemaGerenciamentoCaixasPostais.models;
+using sistemaGerenciamentoCaixasPostais.Models;
 
-namespace sistemaGerenciamentoCaixasPostais.repository;
+namespace sistemaGerenciamentoCaixasPostais.Repository;
 
 public class ClienteRepository
 {
@@ -54,7 +54,7 @@ public class ClienteRepository
         dbconnection.Close();
     }
 
-    public IEnumerable<Cliente> Buscar()
+    public static IEnumerable<Cliente> Buscar()
     {
         var clientes = new List<Cliente>();
         var dbconnection = Dbconnection.Getconnection();
@@ -66,7 +66,7 @@ public class ClienteRepository
                                     Cpf_Cnpj,
                                     Telefone,
                                     Email
-                                        FROM Pagamentos
+                                        FROM Clientes
                                 ";
         using (SqlDataReader reader = comando.ExecuteReader())
         {

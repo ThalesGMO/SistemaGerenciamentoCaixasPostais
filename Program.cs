@@ -1,2 +1,10 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
+﻿using sistemaGerenciamentoCaixasPostais.Menu;
+using sistemaGerenciamentoCaixasPostais.Models;
+
+var Cliente = new Cliente();
+var menu = new MenuCliente();
+
+menu.AdicionarCliente(Cliente); 
+
+
+
