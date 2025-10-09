@@ -10,6 +10,6 @@ public class CaixaPostal
         Identificador = identificador;
     }
     public int Id { get; set; }
-    public int IdStatus { get; set; }
+    public int IdStatus { get; set; } 
     public string Identificador { get; set; }
 }

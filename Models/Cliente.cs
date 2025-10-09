@@ -1,3 +1,5 @@
+using System.Reflection.Metadata.Ecma335;
+
 namespace sistemaGerenciamentoCaixasPostais.Models;
 
 public class Cliente
@@ -19,4 +21,18 @@ public class Cliente
     public string Telefone { get; set; }
     public string Email { get; set; }
     public string CpfCnpj { get; set; }
+
+    public bool VerificarNomeVazio(string nome)
+    {
+        if (string.IsNullOrWhiteSpace(nome))
+            return true;
+        return false;
+    }
+    
+    public bool VerificarCpf(string cpfCnpj)
+    {
+        if (cpfCnpj.Length > 14 || string.IsNullOrWhiteSpace(cpfCnpj))
+            return true;
+        return false;
+    }
 }
