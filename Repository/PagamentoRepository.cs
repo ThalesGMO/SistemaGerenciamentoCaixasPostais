@@ -1,7 +1,7 @@
-namespace sistemaGerenciamentoCaixasPostais.repository;
+namespace sistemaGerenciamentoCaixasPostais.Repository;
 
 using Microsoft.Data.SqlClient;
-using sistemaGerenciamentoCaixasPostais.models;
+using sistemaGerenciamentoCaixasPostais.Models;
 
 public class PagamentoRepository
 {

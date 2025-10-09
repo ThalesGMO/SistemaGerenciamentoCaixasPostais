@@ -1,7 +1,7 @@
 using Microsoft.Data.SqlClient;
-using sistemaGerenciamentoCaixasPostais.models;
+using sistemaGerenciamentoCaixasPostais.Models;
 
-namespace sistemaGerenciamentoCaixasPostais.repository;
+namespace sistemaGerenciamentoCaixasPostais.Repository;
 
 public class ClienteRepository
 {
@@ -54,7 +54,7 @@ public class ClienteRepository
         dbconnection.Close();
     }
 
-    public IEnumerable<Cliente> Buscar()
+    public static IEnumerable<Cliente> Buscar()
     {
         var clientes = new List<Cliente>();
         var dbconnection = Dbconnection.Getconnection();
@@ -66,7 +66,7 @@ public class ClienteRepository
                                     Cpf_Cnpj,
                                     Telefone,
                                     Email
-                                        FROM Pagamentos
+                                        FROM Clientes
                                 ";
         using (SqlDataReader reader = comando.ExecuteReader())
         {
@@ -88,7 +88,7 @@ public class ClienteRepository
         return clientes;
     }
 
-    public IEnumerable<Cliente> BuscarNome()
+    public IEnumerable<Cliente> BuscarNome(string nomeCliente)
     {
         var clientes = new List<Cliente>();
         var dbconnection = Dbconnection.Getconnection();
@@ -102,7 +102,7 @@ public class ClienteRepository
                                     Email
                                         FROM Pagamentos
                                         WHERE Nome LIKE '%'+ @Nome + '%'";
-                                
+        comando.Parameters.AddWithValue("@Nome", nomeCliente);
         using (SqlDataReader reader = comando.ExecuteReader())
         {
             while (reader.Read())
@@ -121,5 +121,26 @@ public class ClienteRepository
         }
         dbconnection.Close();
         return clientes;
+    }
+
+    public bool CpfJaExiste(string cpfCnpj)
+    {
+        var dbconnection = Dbconnection.Getconnection();
+        var comando = dbconnection.CreateCommand();
+        comando.CommandText = @"SELECT CASE 
+						            WHEN EXISTS (SELECT 1 
+											FROM Clientes AS c
+											WHERE c.Cpf_Cnpj = @cpfCnpj)	
+						            THEN 1 
+						            ELSE 0
+						            END as xamblers;";
+        comando.Parameters.AddWithValue("@cpfCnpj", cpfCnpj);
+        using (SqlDataReader reader = comando.ExecuteReader())
+        {
+            int cpfExist = 0;
+            if (reader.Read())
+                cpfExist = reader.GetInt32(reader.GetOrdinal("xamblers"));
+            return cpfExist == 1;
+        }
     }
 }
