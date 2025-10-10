@@ -14,9 +14,7 @@ public class ValidarCliente
         foreach (Cliente cliente in clientes)
         {
             if (cliente.CpfCnpj.Equals(cpfCnpj))
-            {
                 return true;
-            }
         }
         return false;
     }
