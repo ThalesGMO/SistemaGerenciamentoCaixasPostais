@@ -24,15 +24,16 @@ public class Cliente
 
     public bool VerificarNomeVazio(string nome)
     {
-        if (string.IsNullOrWhiteSpace(nome))
-            return true;
-        return false;
+        return string.IsNullOrWhiteSpace(nome);
     }
-    
+
     public bool VerificarCpf(string cpfCnpj)
     {
-        if (cpfCnpj.Length > 14 || string.IsNullOrWhiteSpace(cpfCnpj))
-            return true;
-        return false;
+        return cpfCnpj.Length > 14 || string.IsNullOrWhiteSpace(cpfCnpj);
+    }
+
+    public bool VerificarEmai(string email)
+    {
+        return string.IsNullOrWhiteSpace(email);
     }
 }

@@ -14,4 +14,19 @@ public class Responsavel
     public string Nome { get; set; }
     public string Telefone { get; set; }
     public string Email { get; set; }
+
+    public bool VerificarNomeVazio(string nome)
+    {
+        return string.IsNullOrWhiteSpace(nome);
+    }
+
+    public bool VerificarCpf(string cpfCnpj)
+    {
+        return cpfCnpj.Length > 14 || string.IsNullOrWhiteSpace(cpfCnpj);
+    }
+
+    public bool VerificarEmai(string email)
+    {
+        return string.IsNullOrWhiteSpace(email);
+    }
 }
