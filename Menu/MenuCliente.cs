@@ -25,7 +25,7 @@ public class MenuCliente
         Console.Clear();
         Console.WriteLine("Digite o Cpf ou Cnpj do cliente:");
         string cpfCnpj = Console.ReadLine();
-
+        
         bool verificarCpf = cliente.VerificarCpf(cpfCnpj);
         if (verificarCpf == true)
         {

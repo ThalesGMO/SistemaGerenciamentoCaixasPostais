@@ -133,13 +133,13 @@ public class ClienteRepository
 											WHERE c.Cpf_Cnpj = @cpfCnpj)	
 						            THEN 1 
 						            ELSE 0
-						            END as xamblers;";
+						            END as CpfExiste;";
         comando.Parameters.AddWithValue("@cpfCnpj", cpfCnpj);
         using (SqlDataReader reader = comando.ExecuteReader())
         {
             int cpfExist = 0;
             if (reader.Read())
-                cpfExist = reader.GetInt32(reader.GetOrdinal("xamblers"));
+                cpfExist = reader.GetInt32(reader.GetOrdinal("CpfExiste"));
             return cpfExist == 1;
         }
     }
