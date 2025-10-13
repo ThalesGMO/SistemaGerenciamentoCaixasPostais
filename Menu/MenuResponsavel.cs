@@ -22,12 +22,6 @@ public class MenuResponsavel
             return;
         }
 
-        bool nomeEmBranco = ValidarNome.ValidarNomeVazio(nome);
-        if (nomeEmBranco == true)
-        {
-            
-        }
-
         Console.Clear();
         Console.WriteLine("Digite o Cpf do Responsavel");
         string cpf = Console.ReadLine();
@@ -38,11 +32,6 @@ public class MenuResponsavel
             Console.WriteLine("Cpf Inválido");
             return;
         }
-
-
-
-
-
 
     }
 }

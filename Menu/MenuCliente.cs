@@ -7,8 +7,8 @@ namespace sistemaGerenciamentoCaixasPostais.Menu;
 
 public class MenuCliente
 {
-    private readonly ClienteRepository clienteRepository = new ClienteRepository();
     Cliente cliente = new Cliente();
+    private readonly ClienteRepository clienteRepository = new ClienteRepository();
     public void AdicionarCliente(Cliente cliente)
     {
         Console.Clear();
@@ -16,20 +16,15 @@ public class MenuCliente
         string nome = Console.ReadLine();
         bool nomeEmBranco = cliente.VerificarNomeVazio(nome);
 
-        ValidarNome validarNome = new ValidarNome();
-        bool nomeVazio = 
-
         if (nomeEmBranco == true)
         {
-            Console.WriteLine("O Nome do cliente não pode ser vazio");
+            Console.WriteLine("Nome não pode ser em branco");
             return;
         }
-        cliente.Nome = nome; 
-
-        Console.Clear();
+                Console.Clear();
         Console.WriteLine("Digite o Cpf ou Cnpj do cliente:");
         string cpfCnpj = Console.ReadLine();
-        
+
         bool verificarCpf = cliente.VerificarCpf(cpfCnpj);
         if (verificarCpf == true)
         {
@@ -43,12 +38,10 @@ public class MenuCliente
             Console.WriteLine("Esse CPF/CNPJ já está cadastrado no sistema");
             return;
         }
-        cliente.CpfCnpj = cpfCnpj;
 
         Console.Clear();
         Console.WriteLine("Digite telefone do cliente:");
         string telefone = Console.ReadLine();
-        cliente.Telefone = telefone;
 
         Console.Clear();
         Console.WriteLine("Digite a razão social da empresa");
@@ -60,19 +53,19 @@ public class MenuCliente
             Console.WriteLine("A razão social não pode ser vazio");
             return;
         }
-        cliente.RazaoSocial = razaoSocial;
 
         Console.Clear();
         Console.WriteLine("Digite o Email do cliente");
         string email = Console.ReadLine();
+        Email validEmail = new Email(email);
+        email = validEmail.ToString();
+        Console.WriteLine(validEmail.ToString());
 
-        bool validarEmail = cliente.VerificarEmai(email);
-        if (validarEmail == true)
-        {
-            Console.WriteLine("O Email não pode ser vazio");
-            return;
-        }
+        cliente.Nome = nome;
+        cliente.RazaoSocial = razaoSocial;
         cliente.Email = email;
+        cliente.CpfCnpj = cpfCnpj;
+        cliente.Telefone = telefone;
 
         clienteRepository.Inserir(cliente);
         Console.WriteLine("Cliente inserido com sucesso");

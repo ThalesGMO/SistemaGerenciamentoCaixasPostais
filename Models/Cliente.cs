@@ -5,7 +5,7 @@ namespace sistemaGerenciamentoCaixasPostais.Models;
 public class Cliente
 {
     public Cliente(){}
-    public Cliente(int id, string nome, string razaoSocial, string telefone, string email, string cpfCnpj)
+    public Cliente(int id, string nome, string razaoSocial, string telefone, Email email, string cpfCnpj)
     {
         Id = id;
         Nome = nome;
@@ -19,7 +19,7 @@ public class Cliente
     public string Nome { get; set; }
     public string RazaoSocial { get; set; }
     public string Telefone { get; set; }
-    public string Email { get; set; }
+    public Email Email { get; set; }
     public string CpfCnpj { get; set; }
 
     public bool VerificarNomeVazio(string nome)
@@ -32,8 +32,8 @@ public class Cliente
         return cpfCnpj.Length > 14 || string.IsNullOrWhiteSpace(cpfCnpj);
     }
 
-    public bool VerificarEmai(string email)
+    public string GetEmail(string email)
     {
-        return string.IsNullOrWhiteSpace(email);
+        return email;
     }
 }

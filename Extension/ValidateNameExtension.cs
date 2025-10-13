@@ -1,6 +1,6 @@
 namespace sistemaGerenciamentoCaixasPostais.Extension;
 
-public class ValidarNome
+public class ValidateName
 {
     public static bool ValidarNomeVazio(string nome)
     {

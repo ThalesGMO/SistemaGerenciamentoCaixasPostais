@@ -79,7 +79,7 @@ public class ClienteRepository
                     RazaoSocial = reader.GetString(reader.GetOrdinal("RazaoSocial")),
                     CpfCnpj = reader.GetString(reader.GetOrdinal("Cpf_Cnpj")),
                     Telefone = reader.GetString(reader.GetOrdinal("Telefone")),
-                    Email = reader.GetString(reader.GetOrdinal("Email")),
+                    Email = reader.GetEmail(reader.GetOrdinal("Email")),
                 };
                 clientes.Add(cliente);
             }
@@ -114,7 +114,7 @@ public class ClienteRepository
                     RazaoSocial = reader.GetString(reader.GetOrdinal("RazaoSocial")),
                     CpfCnpj = reader.GetString(reader.GetOrdinal("Cpf_Cnpj")),
                     Telefone = reader.GetString(reader.GetOrdinal("Telefone")),
-                    Email = reader.GetString(reader.GetOrdinal("Email")),
+                    Email = reader.GetEmail(reader.GetOrdinal("Email")),
                 };
                 clientes.Add(cliente);
             }
